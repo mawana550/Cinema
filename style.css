@@ -1,0 +1,72 @@
+:root{--bg:#171719;--card:#232326;--text:#f3f3f4;--muted:#a0a0a8;--brand:#e5393a;--line:#34343a}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:4rem}
+a{color:inherit;text-decoration:none}
+.bar{position:fixed;top:0;left:0;right:0;height:4rem;z-index:10;display:flex;align-items:center;gap:1rem;padding:0 1rem;background:rgba(23,23,25,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:.03em;color:var(--brand)}
+.logo span{color:var(--text)}
+.bar nav{display:flex;gap:.25rem;overflow-x:auto}
+.bar nav a{padding:.5rem .8rem;border-radius:.5rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.bar nav a.on,.bar nav a:hover{color:var(--text);background:var(--card)}
+#searchForm{margin-left:auto}
+#q,select{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:.6rem;padding:.55rem .8rem;font-size:1rem;max-width:100%}
+#q{width:12rem}
+.page{padding:1.25rem 1rem 3rem;max-width:120rem;margin:0 auto}
+h1{font-size:1.8rem;margin:.2rem 0 1rem}
+h2{font-size:1.25rem;margin:1.8rem 0 .8rem}
+.row{display:flex;gap:1rem;overflow-x:auto;padding-bottom:.6rem;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row .card{flex:0 0 9.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.2rem 1rem}
+.card{display:block;border-radius:.7rem;outline:none}
+.poster{aspect-ratio:2/3;background:var(--card) center/cover no-repeat;border-radius:.8rem;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:.6rem;font-weight:700;font-size:.9rem;color:var(--muted);transition:transform .15s}
+.poster:has(img){padding:0}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{margin:.45rem .1rem 0;font-size:.9rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .s{margin:0 .1rem;font-size:.75rem;color:var(--muted)}
+.card:hover .poster,.card:focus-visible .poster{transform:scale(1.05)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:.5rem}
+.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem}
+button,.btn{background:var(--brand);color:#fff;border:0;border-radius:.6rem;padding:.7rem 1.2rem;font-size:1rem;font-weight:700;cursor:pointer;display:inline-block}
+button.alt,.btn.alt{background:var(--card);border:1px solid var(--line)}
+button.on{background:var(--brand)}
+.more{text-align:center;margin:2rem 0}
+.player{max-width:80rem;margin:0 auto}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:.8rem;display:block}
+.info{max-width:80rem;margin:1rem auto 0}
+.info h1{font-size:2rem}
+.meta{color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
+.info p{line-height:1.6;color:#d6d6da;max-width:60rem}
+.note{color:var(--muted);font-size:.9rem;margin:.6rem 0}
+.eps{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.eps button{padding:.55rem .9rem}
+.channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:1rem}
+.chan{background:var(--card);border-radius:.8rem;padding:1rem .5rem;text-align:center;border:1px solid var(--line);color:var(--text);font-size:.85rem}
+.chan img{width:4rem;height:4rem;object-fit:contain;display:block;margin:0 auto .5rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.85rem}
+.empty{color:var(--muted);padding:3rem 0;text-align:center}
+
+/* Phones */
+@media (max-width:640px){.bar nav{display:none}#q{width:9rem}.bar{gap:.6rem}
+  body{padding-bottom:3.6rem}
+  .tabs{display:flex}}
+.tabs{display:none;position:fixed;bottom:0;left:0;right:0;background:#1d1d20;border-top:1px solid var(--line);z-index:10}
+.tabs a{flex:1;text-align:center;padding:.9rem 0;font-size:.85rem;font-weight:600;color:var(--muted)}
+.tabs a.on{color:var(--brand)}
+
+/* Laptops */
+@media (min-width:1024px){
+  .page{padding:1.5rem 2.5rem 3rem}
+  .row .card{flex-basis:11rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:1.5rem 1.2rem}
+  #q{width:18rem}
+}
+
+/* Big monitors and smart TVs: scale everything up so it never just stretches */
+@media (min-width:1280px){html{font-size:17px}}
+@media (min-width:1600px){
+  html{font-size:max(16px,calc(100vw / 96))}
+  .bar{padding-inline:calc(1.5vw + 1rem)}
+  .page{padding-inline:calc(1.5vw + 1.5rem)}
+}
