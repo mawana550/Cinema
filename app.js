@@ -144,7 +144,7 @@
   window.addEventListener('hashchange', route);
 
   app.innerHTML = '<div class="page"><div class="empty">Loading…</div></div>';
-  Promise.all(['movies', 'series', 'live'].map(function (n) { return fetch('data/' + n + '.json').then(function (r) { return r.json(); }); }))
+  Promise.all(['movies', 'series', 'live'].map(function (n) { return fetch(n + '.json').then(function (r) { return r.json(); }); }))
     .then(function (d) { movies = d[0]; series = d[1]; live = d[2]; route(); })
     .catch(function () { app.innerHTML = '<div class="page"><div class="empty">Could not load the catalog. Open the site through a web address (not by double-clicking index.html).</div></div>'; });
 })();
